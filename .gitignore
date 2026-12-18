@@ -1,0 +1,7 @@
+build/
+layoutfix
+layoutfix.exe
+*.o
+*.obj
+*.pdb
+.vscode/

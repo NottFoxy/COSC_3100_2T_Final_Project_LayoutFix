@@ -1,0 +1,133 @@
+LayoutFix verification | 17 December 2026
+Linux x86-64 | GCC 14.2.0 | C++17 -O3 -Wall -Wextra -Wpedantic
+
+
+=== Running LayoutFix Automated Verification Suite ===
+[PASS] EN->RU basic layout recovery + casing
+       Input:    "Ghbdtn vbh!"
+       Expected: "Привет мир!" | Actual: "Привет мир!"
+[PASS] RU->EN basic layout recovery + casing
+       Input:    "Руддщ цщкдв!"
+       Expected: "Hello world!" | Actual: "Hello world!"
+[PASS] DS-04 Bigram context disambiguation
+       Input:    "Включить cdtn"
+       Expected: "Включить свет" | Actual: "Включить свет"
+[PASS] Mixed-language code-switching preservation
+       Input:    "Запушить в git"
+       Expected: "Запушить в git" | Actual: "Запушить в git"
+[PASS] DS-03 BK-Tree wrong layout + typo recovery
+       Input:    "Ghbdtnr"
+       Expected: "Привет" | Actual: "Привет"
+[PASS] Undo payload and reason
+[PASS] Empty history
+[PASS] History evicts oldest of 33 corrections
+[PASS] LIFO order
+[PASS] Radix edge split and partial prefix
+[PASS] Internal node becomes a word
+[PASS] Line [,eath] -> [буфер]
+[PASS] Line [,eath!] -> [буфер!]
+[PASS] Line [jib,rf] -> [ошибка]
+[PASS] Line [gjvjom] -> [gjvjom]
+[PASS] Line [hello, world!] -> [hello, world!]
+[PASS] Line [hello,world!] -> [hello,world!]
+[PASS] Line [...Ghbdtn!] -> [...Привет!]
+[PASS] Line [] -> []
+[PASS] Line [123!?] -> [123!?]
+[PASS] Line [GHBDTN] -> [ПРИВЕТ]
+[PASS] Line [<eath] -> [Буфер]
+[PASS] Line [<EATH] -> [БУФЕР]
+[PASS] Line [ujhy] -> [ujhy]
+[PASS] Line [d] -> [в]
+[PASS] Line [Z] -> [Z]
+[PASS] Abbreviation wins without context
+[PASS] Context changes winner
+[PASS] Edit distance and empty string
+[PASS] Character ring exposes original input
+[PASS] Context reset clears the character ring
+[PASS] Internal and final layout keys before real punctuation
+[PASS] BK search agrees with exhaustive distance checks
+[PASS] Expanded English and Russian dictionaries
+[PASS] Expanded BK indices
+[PASS] Expanded line [Ghbdtn vbh!] -> [Привет мир!]
+[PASS] Expanded line [Руддщ цщкдв!] -> [Hello world!]
+[PASS] Expanded line [Ghbdtnr] -> [Привет]
+[PASS] Expanded line [dctv] -> [всем]
+[PASS] Expanded line [ext,ybr] -> [учебник]
+[PASS] Expanded line [eybdthcbntn] -> [университет]
+[PASS] Expanded line [Ш дшлу куфвштп ищщлы.] -> [I like reading books.]
+[PASS] Expanded line [Vyt ye;yf gjvjom.] -> [Мне нужна помощь.]
+[PASS] Expanded line [I have a new laptop.] -> [I have a new laptop.]
+[PASS] Expanded line [hello, world!] -> [hello, world!]
+[PASS] Expanded line [Запушить в git] -> [Запушить в git]
+[PASS] Expanded line [CMake] -> [CMake]
+[PASS] Expanded line [API] -> [API]
+[PASS] Expanded line [123!?] -> [123!?]
+Summary: 49/49 checks passed.
+Legacy 28-case fixture (core-only)
+Mismatch [dctv] expected [всем] got [dctv]
+Mismatch [Vbh] expected [Vbh] got [Мир]
+Labelled examples: 28 | correct changes=13 | incorrect changes=1 | missed targets=1 | correct keeps=13
+Precision=92.86% | recall=92.86%
+
+Development evaluation (150 cases)
+
+Core-only dictionary: EN=45, RU=41; BK EN=45, RU=41
+EN phrase: 1/15 correct, 1 correct changes, 8 wrong changes, 14 missed targets, 0 correct keeps
+EN word: 0/40 correct, 0 correct changes, 0 wrong changes, 40 missed targets, 0 correct keeps
+Layout + typo: 6/10 correct, 6 correct changes, 0 wrong changes, 4 missed targets, 0 correct keeps
+Preserve: 30/30 correct, 0 correct changes, 0 wrong changes, 0 missed targets, 30 correct keeps
+RU phrase: 1/15 correct, 1 correct changes, 8 wrong changes, 14 missed targets, 0 correct keeps
+RU word: 1/40 correct, 1 correct changes, 0 wrong changes, 39 missed targets, 0 correct keeps
+Overall: 39/150 correct, 9 correct changes, 16 wrong changes, 111 missed targets, 30 correct keeps | Accuracy=26.00% | Precision=36.00% | Recall=7.50%
+
+Expanded dictionary: EN=46695, RU=48230; BK EN=9328, RU=9460
+Mismatch [RU phrase] [Vjq ntktajy hfphzlbkcz.] expected [Мой телефон разрядился.] got [Мой телефон hfphzlbkcz.]
+Mismatch [Layout + typo] [eybdthcbntnn] expected [университет] got [eybdthcbntnn]
+EN phrase: 15/15 correct, 15 correct changes, 0 wrong changes, 0 missed targets, 0 correct keeps
+EN word: 40/40 correct, 40 correct changes, 0 wrong changes, 0 missed targets, 0 correct keeps
+Layout + typo: 9/10 correct, 9 correct changes, 0 wrong changes, 1 missed targets, 0 correct keeps
+Preserve: 30/30 correct, 0 correct changes, 0 wrong changes, 0 missed targets, 30 correct keeps
+RU phrase: 14/15 correct, 14 correct changes, 1 wrong changes, 1 missed targets, 0 correct keeps
+RU word: 40/40 correct, 40 correct changes, 0 wrong changes, 0 missed targets, 0 correct keeps
+Overall: 148/150 correct, 118 correct changes, 1 wrong changes, 2 missed targets, 30 correct keeps | Accuracy=98.67% | Precision=99.16% | Recall=98.33%
+
+Additional evaluation (60 cases)
+
+Core-only dictionary: EN=45, RU=41; BK EN=45, RU=41
+EN phrase: 0/10 correct, 0 correct changes, 7 wrong changes, 10 missed targets, 0 correct keeps
+EN word: 0/10 correct, 0 correct changes, 0 wrong changes, 10 missed targets, 0 correct keeps
+Preserve: 20/20 correct, 0 correct changes, 0 wrong changes, 0 missed targets, 20 correct keeps
+RU phrase: 0/10 correct, 0 correct changes, 7 wrong changes, 10 missed targets, 0 correct keeps
+RU word: 0/10 correct, 0 correct changes, 0 wrong changes, 10 missed targets, 0 correct keeps
+Overall: 20/60 correct, 0 correct changes, 14 wrong changes, 40 missed targets, 20 correct keeps | Accuracy=33.33% | Precision=0.00% | Recall=0.00%
+
+Expanded dictionary: EN=46695, RU=48230; BK EN=9328, RU=9460
+Mismatch [RU word] [ghjuhfvvbhjdfybt] expected [программирование] got [ghjuhfvvbhjdfybt]
+Mismatch [RU phrase] [Z pf,sk gfhjkm jn frrfeynf.] expected [Я забыл пароль от аккаунта.] got [Я забыл пароль от frrfeynf.]
+EN phrase: 10/10 correct, 10 correct changes, 0 wrong changes, 0 missed targets, 0 correct keeps
+EN word: 10/10 correct, 10 correct changes, 0 wrong changes, 0 missed targets, 0 correct keeps
+Preserve: 20/20 correct, 0 correct changes, 0 wrong changes, 0 missed targets, 20 correct keeps
+RU phrase: 9/10 correct, 9 correct changes, 1 wrong changes, 1 missed targets, 0 correct keeps
+RU word: 9/10 correct, 9 correct changes, 0 wrong changes, 1 missed targets, 0 correct keeps
+Overall: 58/60 correct, 38 correct changes, 1 wrong changes, 2 missed targets, 20 correct keeps | Accuracy=96.67% | Precision=97.44% | Recall=95.00%
+
+Expanded dictionary token timing
+Exact | n=4000 | p50=0.98 us | p99=2.81 us
+Fuzzy fallback | n=4000 | p50=110.02 us | p99=1366.28 us
+100,000 synthetic keys; mean of 10,000 successful lookups
+
++--------------------------------+----------------+---------------+-------------------+
+| Data Structure                 | Node Count     | Est. MiB      | Avg Lookup (us)   |
++--------------------------------+----------------+---------------+-------------------+
+| std::unordered_set (Baseline)  |         100000 |         10.57 |              0.14 |
+| Standard Uncompressed Trie     |         128828 |         15.01 |              0.45 |
+| LayoutFix RadixTree (UTF-32)   |         113305 |         10.43 |              0.42 |
++--------------------------------+----------------+---------------+-------------------+
+dataset  peak process RSS = 16.35 MiB
+hash     peak process RSS = 30.20 MiB
+trie     peak process RSS = 33.34 MiB
+radix    peak process RSS = 26.72 MiB
+Expanded CLI startup and exit: 0.127 s, peak RSS: 21.97 MiB (fresh process)
+
+ASan + UBSan: all 49 checks passed (leak detection disabled in this environment).
+Windows UI adapter not tested in this environment.
